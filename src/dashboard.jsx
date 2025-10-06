@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { callWorker } from "./components/api";
+import { callWorker } from "./components/api.js";
 
 export default function Dashboard() {
   const [result, setResult] = useState(null);
