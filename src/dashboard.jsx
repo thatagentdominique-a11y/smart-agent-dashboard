@@ -23,7 +23,16 @@ export default function Dashboard() {
     setResult(res);
     setLoading(false);
   };
-
+  
+  const handleFindPerson = async () => {
+    setLoading(true);
+    const res = await callWorker("find_person", {
+      email: "bartjanroos@gmail.com"
+    });
+    setResult(res);
+    setLoading(false);
+};
+  
   return (
     <div style={{ padding: "2rem", fontFamily: "sans-serif" }}>
       <h1>Smart Agent Dashboard</h1>
@@ -36,6 +45,10 @@ export default function Dashboard() {
         Run: Daily Lead Summary
       </button>
 
+      <button onClick={handleFindPerson} disabled={loading} style={{ marginLeft: "1rem" }}>
+        Run: Find Person (bartjanroos@gmail.com)
+      </button>
+      
       {loading && <p>Loading...</p>}
 
       {result && (
